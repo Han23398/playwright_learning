@@ -13,7 +13,9 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   use: {
-    baseURL: 'https://automationexercise.com/',
+    // baseURL: 'https://automationexercise.com/',
+    baseURL:'https://www.saucedemo.com/',
+    testIdAttribute: 'data-test',
     headless: false
   }
 });
