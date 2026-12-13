@@ -96,6 +96,7 @@ test ('Account is created and deleted', async({page}) => {
 
     // Delete the account to clean up and verify the deletion message
     await page.getByRole('link',{
+        name: 'Delete Account'
     }).click();
 
     await expect(page.locator('[data-qa="account-deleted"]')).toBeVisible();
