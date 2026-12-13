@@ -13,9 +13,24 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   use: {
-    // baseURL: 'https://automationexercise.com/',
-    baseURL:'https://www.saucedemo.com/',
     testIdAttribute: 'data-test',
     headless: false
-  }
+  },
+  projects: [
+    {
+      name: 'saucedemo',
+      testMatch: /saucedemo\.spec\.ts/,
+      use: { baseURL: 'https://www.saucedemo.com/', testIdAttribute: 'data-test' },
+    },
+    {
+      name: 'automationexercise',
+      testMatch: /register\.spec\.ts/,
+      use: { baseURL: 'https://automationexercise.com/' },
+    },
+    {
+      name: 'the-internet',
+      testMatch: /the-internet\.spec\.ts/,
+      use: { baseURL: 'https://the-internet.herokuapp.com/' },
+    },
+  ],
 });
