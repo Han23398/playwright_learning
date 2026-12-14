@@ -31,6 +31,7 @@ test('Test B: The Internet tour', async ({ page }) => {
   await internettourpage.Nested_Frames();
   await internettourpage.Javascript_Alerts();
   await internettourpage.Test_Windows();
+
   await internettourpage.Upload_Download_File(); 
 
 });

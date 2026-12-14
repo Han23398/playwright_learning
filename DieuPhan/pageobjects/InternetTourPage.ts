@@ -3,6 +3,8 @@ import { asyncWrapProviders } from 'async_hooks';
 import { once } from 'process';
 
 export const INTERNET = 'https://the-internet.herokuapp.com';
+export const UploadFilePath = 'C:\\Automation Training\\playwright_learning\\DieuPhan\\data\\testfile.txt';
+//export const UploadFilePath = '..\\DieuPhan\\data\\testfile.txt';
 
 const internet_selectors = {
   dynamic_controls_URL: '/dynamic_controls',
@@ -87,7 +89,7 @@ await expect(this.page.getByText('You entered: null', { exact: true })).toBeVisi
 
     // Upload a file with a unique name (e.g. include a timestamp)
      await this.page.locator('#file-upload').click();
-     await this.page.setInputFiles('#file-upload', 'testfile.txt');
+     await this.page.setInputFiles('#file-upload', UploadFilePath);
      await this.page.locator('#file-submit').click();
      await expect(this.page.getByText('File Uploaded!', { exact: true })).toBeVisible();
      await expect(this.page.getByText('testfile.txt', { exact: true })).toBeVisible();
